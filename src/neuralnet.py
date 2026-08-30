@@ -37,11 +37,11 @@ class NeuralNetwork:
 
         return output[0]
 
-    def mutate(self):
-        global mut_mag, mut_rate
+    def mutate(self, rate=mut_rate):
+        global mut_mag
 
         def mutate_val(v):
-            if random.random() < mut_rate:
+            if random.random() < rate:
                 return v + random.gauss(0, mut_mag)
             return v
 
