@@ -31,7 +31,8 @@ def add_pipe():
     if (len(pipes) > 0):
         p = pipes[-1]
         if (p.x <= PIPE_SPAWN):
-            pipes.append(Pipe())
+            prev_y = pipes[-1].y
+            pipes.append(Pipe(prev_y))
 
 def export_data():
     print("not implemented yet")
@@ -72,9 +73,13 @@ async def main():
         #loops = 5 if superspeed else 1
         for i in range(loops):
             target_pipe = get_next_pipe()
+            idx = pipes.index(target_pipe)
+            second_pipe = None
+            if (idx+1 < len(pipes)):
+                second_pipe = pipes[idx+1]
 
             for bird in birds[:]:
-                bird.think(target_pipe)
+                bird.think(target_pipe, second_pipe)
                 bird.update(target_pipe)
                 if (bird.check_lose(pipes)):
                     saved_birds.append(bird)

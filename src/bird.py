@@ -23,18 +23,22 @@ class Bird:
         else:
             self.brain = NeuralNetwork()
         
-    def think(self, target_pipe):
+    def think(self, target_pipe, next_pipe):
         if not target_pipe or self.dead:
             return
 
         pipe_front = target_pipe.x - target_pipe.w
         pipe_dist = max(0, pipe_front - self.x)
         norm_dist = pipe_dist / (WIDTH - START_X)
+        next_pipe_y_off = 0
+        if next_pipe:
+            next_pipe_y_off = (self.y-next_pipe.y) / HEIGHT
         inputs = [
             self.y / HEIGHT,
             (self.y-target_pipe.y) / HEIGHT,
             self.velY / (JUMP_STRENGTH*2.0),
             norm_dist,
+            next_pipe_y_off
         ]
 
         output = self.brain.predict(inputs)

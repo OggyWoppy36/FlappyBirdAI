@@ -1,11 +1,15 @@
 import pygame
 import random as rand
-from settings import PIPE_WIDTH,PIPE_GAP as GAP,WIDTH,HEIGHT,PIPE_SPEED as SPEED,PIPE_RANGE as RANGE
+from settings import PIPE_WIDTH,PIPE_GAP as GAP,WIDTH,HEIGHT,PIPE_SPEED as SPEED,PIPE_RANGE as RANGE, PIPE_CHANGE_RANGE as P_RANGE
 
 class Pipe:
-    def __init__(self):
+    def __init__(self, prev_y_height = None):
         self.x = WIDTH + 200
-        self.y = RANGE[0] + rand.random()*(RANGE[1]-RANGE[0])
+        if prev_y_height == None:
+            self.y = RANGE[0] + rand.random()*(RANGE[1]-RANGE[0])
+        else:
+            self.y = prev_y_height + rand.randrange(-P_RANGE,P_RANGE)
+            self.y = max(RANGE[0], min(RANGE[1], self.y))
         self.w = PIPE_WIDTH
         self.top = pygame.Rect(self.x-self.w,0,self.w,self.y-GAP/2)
         self.bottom = pygame.Rect(self.x-self.w,self.y+GAP/2,self.w,HEIGHT-(self.y+GAP/2))
@@ -16,6 +20,8 @@ class Pipe:
         )
 
         self.scored = False
+
+    
 
 
     def show(self, screen):
